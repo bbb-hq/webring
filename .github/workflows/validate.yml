@@ -18,3 +18,4 @@ jobs:
         with:
           persist-credentials: false
       - run: node .github/validate.mjs
+      - run: node --check v1.js

@@ -4,10 +4,35 @@ Personal websites linked in a loop.
 
 ## On your site
 
-**Feed** · <https://bbb-hq.github.io/webring/v1.json>
+Put the script in `<head>` and the second line in `<body>` where you want the links.
 
-- Show **Prev** and **Next** on your homepage.
-- Follow the feed order. The first and last sites are neighbours.
+```html
+<script type="module" src="https://bbb-hq.github.io/webring/v1.js"></script>
+<bbb-webring random join></bbb-webring>
+```
+
+- **Prev** and **Next** appear once your domain joins. The last site loops back to the first.
+- Remove `random` or `join` to hide either option.
+- Rename controls with `prev`, `next`, `random` or `join`, e.g. `random="Surprise me!"`.
+- Style the links and button with your own CSS.
+
+## Custom HTML
+
+Keep the script. Replace the second line with your own layout.
+
+```html
+<bbb-webring>
+  <a rel="prev">Back</a>
+  <button type="button" data-random hidden>Surprise me!</button>
+  <a rel="next">Next</a>
+</bbb-webring>
+```
+
+- Add `<span data-host></span>` inside a link to show its destination.
+- Add `<span data-count></span>` and `<ol data-members></ol>` for a directory.
+- Put artwork for new members inside `<template data-badge>…</template>`.
+
+**Feed** · <https://bbb-hq.github.io/webring/v1.json> · Set `feed` on the element to override it.
 
 ## Join or leave
 
