@@ -36,6 +36,7 @@ function navigation(ring) {
   if (ring.hasAttribute("join")) {
     add("join", "Join the ring").href = home + "#join-or-leave";
   }
+  if (ring.hasAttribute("json")) add("json", "Members JSON").dataset.json = "";
   return nav;
 }
 
@@ -94,6 +95,8 @@ class WebRing extends HTMLElement {
 
     const count = this.querySelector("[data-count]");
     if (count) count.textContent = sites.length;
+    const json = this.querySelector("a[data-json]");
+    if (json) json.href = feed;
     const list = this.querySelector("[data-members]");
     if (list) updateMembers(list, sites, this.querySelector("template[data-badge]"));
   }
