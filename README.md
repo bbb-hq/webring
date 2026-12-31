@@ -14,7 +14,6 @@ Put the script in `<head>` and the second line in `<body>` where you want the li
 - **Prev** and **Next** appear once your domain joins. The last site loops back to the first.
 - Add or remove `random`, `join` and `json` to choose extra controls.
 - Set a label on any control, e.g. `prev="Back"`, `next="Forward"`, `random="Surprise me!"` or `json="Members JSON"`.
-- Style the links and button with your own CSS.
 
 ## Custom HTML
 
@@ -22,9 +21,11 @@ Keep the script. Replace the second line with your own layout.
 
 ```html
 <bbb-webring>
-  <a rel="prev">Back</a>
-  <button type="button" data-random hidden>Surprise me!</button>
-  <a rel="next">Next</a>
+  <nav aria-label="bbb WebRing">
+    <a rel="prev">Back</a>
+    <button type="button" data-random hidden>Surprise me!</button>
+    <a rel="next">Next</a>
+  </nav>
 </bbb-webring>
 ```
 
@@ -34,6 +35,22 @@ Keep the script. Replace the second line with your own layout.
 - Put artwork for new members inside `<template data-badge>…</template>`.
 
 **Feed** · <https://bbb-hq.github.io/webring/v1.json> · Set `feed` on the element to override it.
+
+## Optional CSS
+
+Add this to your stylesheet for either layout.
+
+```css
+bbb-webring > nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75em;
+}
+
+bbb-webring [data-random] { font: inherit; }
+bbb-webring [data-members] a { overflow-wrap: anywhere; }
+```
 
 ## Join or leave
 
