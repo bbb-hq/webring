@@ -1,29 +1,12 @@
+import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 const { sites } = JSON.parse(readFileSync("v1.json", "utf8"));
-if (!Array.isArray(sites) || sites.length < 2) {
-  throw new Error("The ring needs at least two sites in the sites array.");
-}
+const urls = sites.map(({ url }) => url);
+const homepage = /^https:\/\/(?:\b[a-z0-9-]+\b\.)+[a-z][a-z0-9-]*\b\/$/;
 
-const seen = new Set();
-const label = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
-for (const [index, site] of sites.entries()) {
-  const url = site?.url;
-  const host = URL.parse(url)?.hostname;
-  if (
-    !host ||
-    url !== `https://${host}/` ||
-    host.length > 253 ||
-    !host.includes(".") ||
-    !host.split(".").every((part) => label.test(part)) ||
-    /\.\d+$/.test(host)
-  ) {
-    throw new Error(
-      `Site ${index + 1} needs a lowercase HTTPS homepage, e.g. https://example.org/.`,
-    );
-  }
-  if (seen.has(url)) throw new Error(`Site ${index + 1} repeats ${url}`);
-  seen.add(url);
+assert(urls.length >= 2, "The ring needs at least two sites.");
+assert(new Set(urls).size === urls.length, "Remove duplicate sites.");
+for (const url of urls) {
+  assert.match(url, homepage, `Invalid homepage URL ${url}`);
 }
-
-console.log(`Checked ${seen.size} unique homepages.`);
