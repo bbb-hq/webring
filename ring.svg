@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 36" shape-rendering="crispEdges">
+  <g id="globe">
+    <path id="spark" fill="#ffdc73" d="M10 6h1v3h1v1h3v1h-3v1h-1v3h-1v-3H9v-1H6v-1h3V9h1z"/>
+    <use href="#spark" x="47" y="-5"/>
+    <use href="#spark" x="55" y="16"/>
+    <path fill="#fff6ee" d="M19 5h1v3h-1zM18 6h3v1h-3zM72 14h1v3h-1zM71 15h3v1h-3zM4 22h1v1H4zM58 22h1v1h-1zM25 31h1v1h-1z"/>
+    <path fill="#ff78c5" d="M12 26v-3h2v-2h3v-2h4v-2h5v-2h3v2h-3v2h-4v2h-4v2h-3v3zM50 12v-2h5V9h5V8h6v1h2v3h-3v-2h-5v1h-5v1z"/>
+    <g transform="translate(25 3)">
+      <path fill="#ada0ff" d="M10 0h10v1h3v1h2v1h1v1h1v1h1v2h1v3h1v10h-1v3h-1v2h-1v1h-1v1h-1v1h-2v1h-3v1H10v-1H7v-1H5v-1H4v-1H3v-1H2v-2H1v-3H0V10h1V7h1V5h1V4h1V3h1V2h2V1h3z"/>
+      <path fill="#5353ce" d="M10 1h10v1h3v1h2v2h2v2h1v3h1v10h-1v3h-1v2h-2v2h-2v1h-3v1H10v-1H7v-1H5v-2H3v-2H2v-3H1V10h1V7h1V5h2V3h2V2h3z"/>
+      <path fill="#5da6ff" d="M10 1h9v1h3v2h2v3h2v11h-2v3h-2v2h-3v2H8v-1H6v-2H3v-2H1V10h1V7h1V5h2V3h2V2h3z"/>
+      <path fill="#36c9bd" d="M2 10h11v3h-2v2H8v2h4v1h3v4h-2v3h-2v2H9v-4H7v-6H4v-3H2zM20 5h6v2h2v5h-3v2h-3v3h-5v-6h3zM21 21h5v3h-4v-1h-1z"/>
+      <path fill="#8dffce" d="M7 3h8v2h-3v2h3v3h-3v2h-2v2H6v-2H2v-2h1V7h2V5h2zM7 15h4v1h2v1h3v3h-3v1H9v-2H7zM22 4h2v1h2v4h-3v2h-3v3h-3v-4h2V8h3z"/>
+      <path fill="#dffff9" d="M9 2h4v1H9zM6 4h3v1H6zM4 6h2v2H4zM16 4h2v2h-2zM2 9h1v3H2z"/>
+      <path fill="#423799" d="M28 14h1v6h-1v3h-1v2h-2v2h-2v1h-3v1H10v-1h6v-1h4v-1h3v-2h2v-2h2v-4h1z"/>
+    </g>
+    <g fill="#ff78a8"><path id="orbit" d="M12 24h2v2h8v-1h6v-1h5v-1h5v-1h4v-1h3v-1h4v-1h3v-1h3v-1h3v-1h2v-1h2v-1h2v-2h2v-2h2v3h-2v2h-2v1h-2v1h-2v1h-2v1h-3v1h-3v1h-3v1h-4v1h-3v1h-4v1h-5v1h-5v1h-6v1h-8v-1h-2z"/></g>
+    <use href="#orbit" y="-1" fill="#ffdc73"/>
+  </g>
+  <defs>
+    <path id="b" d="M0 0h2v3h4v1h1v4H6v1H0zM2 5h3v2H2z"/>
+    <g id="wordmark" fill-rule="evenodd">
+      <g fill="currentColor"><use href="#b"/><use href="#b" x="8"/><use href="#b" x="16"/></g>
+      <path d="M28 0h2v6h1V3h3v3h1V0h2v8h-1v1h-2V8h-1V6h-1v2h-1v1h-2V8h-1z"/>
+      <path d="M39 3h5v1h1v3h-5v1h4v1h-5V8h-1V4h1zM40 4v1h3V4z"/>
+      <use href="#b" x="46"/>
+      <path d="M54 0h6v1h1v4h-2v1h1v1h1v2h-2V8h-1V7h-1V6h-1v3h-2zM56 2v2h3V2zM62 0h2v2h-2zM62 3h2v6h-2zM65 3h6v1h1v5h-2V5h-3v4h-2zM74 3h6v8h-1v1h-5v-2h4V9h-4V8h-1V4h1zM75 5v2h3V5z"/>
+    </g>
+  </defs>
+</svg>
