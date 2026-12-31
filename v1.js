@@ -15,7 +15,8 @@ async function readSites(feed) {
   return urls;
 }
 
-function navigation(ring) {
+function render(ring) {
+  const root = ring.attachShadow({ mode: "open" });
   const nav = document.createElement("nav");
   nav.part.add("nav");
   nav.setAttribute("aria-label", "bbb WebRing");
@@ -40,7 +41,14 @@ function navigation(ring) {
     add("join", "Join the ring").href = home + "#join-or-leave";
   }
   if (ring.hasAttribute("json")) add("json", "Members JSON").dataset.json = "";
-  return nav;
+  root.append(nav);
+
+  if (!ring.hasAttribute("compact")) {
+    const list = document.createElement("ol");
+    list.dataset.members = "";
+    list.part.add("members");
+    root.append(list);
+  }
 }
 
 function updateMembers(list, sites, badge) {
@@ -51,6 +59,7 @@ function updateMembers(list, sites, badge) {
     if (rows.has(site.href)) return rows.get(site.href);
     const row = document.createElement("li");
     const link = document.createElement("a");
+    if (list.part.contains("members")) link.part.add("link", "member");
     link.href = site.href;
     link.rel = "noreferrer";
     if (badge) link.append(badge.content.cloneNode(true));
@@ -70,9 +79,7 @@ class WebRing extends HTMLElement {
     const sites = await feeds.get(feed);
     if (!sites) return; // Leave the site's own links in place.
 
-    if (!this.childElementCount && !this.shadowRoot) {
-      this.attachShadow({ mode: "open" }).append(navigation(this));
-    }
+    if (!this.childElementCount && !this.shadowRoot) render(this);
     const root = this.shadowRoot ?? this;
     const canonical = document.querySelector('link[rel="canonical"]');
     const host = canonical ? new URL(canonical.href).hostname : location.hostname;
@@ -88,6 +95,8 @@ class WebRing extends HTMLElement {
     };
     neighbour("prev", sites.at(index - 1));
     neighbour("next", sites[(index + 1) % sites.length]);
+    const nav = this.shadowRoot?.querySelector("nav");
+    if (nav && !nav.childElementCount) nav.remove();
 
     const random = root.querySelector("[data-random]");
     if (random) {
