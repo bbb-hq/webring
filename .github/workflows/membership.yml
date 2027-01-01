@@ -1,0 +1,24 @@
+name: Prepare a membership change
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  membership:
+    if: >-
+      github.event.issue.title == 'Join the ring' ||
+      startsWith(github.event.issue.title, 'Join the ring · ') ||
+      startsWith(github.event.issue.title, 'Change address · ') ||
+      startsWith(github.event.issue.title, 'Leave the ring · ')
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: node .github/membership.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}

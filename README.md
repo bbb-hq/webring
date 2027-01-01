@@ -59,9 +59,12 @@ bbb-webring::part(member),
 bbb-webring [data-members] a { overflow-wrap: anywhere; }
 ```
 
-## Join or leave
+## Join, change address or leave
 
-[Edit v1.json](https://github.com/bbb-hq/webring/edit/main/v1.json) and open a pull request.
+Use the [ring form](https://bbb-hq.github.io/webring/#join-or-leave) and submit the prefilled GitHub issue. The issue and your GitHub username are public. The ring keeps only homepage URLs. Anyone can submit a request, including someone helping you.
 
-- **Join** — Add your lowercase HTTPS homepage with a trailing slash.
-- **Leave** — Remove your entry.
+- **Join** — Add the ring to your homepage before review.
+- **Change address** — Choose your current site and enter the new homepage. Redirect the old site to the new one or put the temporary HTML tag from the issue in the old page’s `<head>`. Your position stays the same.
+- **Leave** — Choose your site and put the temporary HTML tag from the issue in its `<head>`. Remove the tag and the ring after review.
+
+Maintainers check the live homepage for the requested change before opening the prepared pull request. If the site is offline or the signal is missing, leave the request open. A GitHub account alone grants no control over a site. Merging after validation and review closes the issue.
