@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>bbb WebRing</title>
+    <meta name="description" content="Personal websites linked in a loop. Visit a random site or add your own to the bbb WebRing.">
+    <link rel="icon" href="ring.svg">
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="v1.js"></script>
+  </head>
+  <body>
+    <header id="bbb-webring">
+      <svg viewBox="0 0 80 36" aria-hidden="true"><use href="ring.svg#globe"/></svg>
+      <h1><svg viewBox="0 0 81 12" role="img"><title>bbb WebRing</title><use href="ring.svg#wordmark"/></svg></h1>
+      <p>Personal websites linked in a loop.</p>
+    </header>
+
+    <main>
+      <bbb-webring feed="v1.json">
+        <h2>Members <span data-count></span></h2>
+        <ol data-members><li><a href="v1.json">View the list</a></li></ol>
+        <button type="button" data-random hidden><span aria-hidden="true">⚄</span> Take me somewhere!</button>
+      </bbb-webring>
+
+      <section id="join-or-leave">
+        <h2>Join the ring</h2>
+        <p>Got a personal website? Add it to <code>v1.json</code> and open a pull request.</p>
+        <p>Use a lowercase address like <code>https://example.com/</code></p>
+        <a class="join" href="https://github.com/bbb-hq/webring/edit/main/v1.json">Add your site on GitHub ↗</a>
+      </section>
+    </main>
+
+    <details>
+      <summary>Add the ring to your site</summary>
+      <p id="on-your-site">Put this in <code>&lt;head&gt;</code></p>
+      <pre><code>&lt;script type="module" src="https://bbb-hq.github.io/webring/v1.js"&gt;&lt;/script&gt;</code></pre>
+      <p>Put this where you want the links.</p>
+      <pre><code>&lt;bbb-webring random join&gt;&lt;/bbb-webring&gt;</code></pre>
+      <p>Prev and Next appear once you join.</p>
+    </details>
+    <details>
+      <summary>Customise the links</summary>
+      <p id="custom-html">Set labels like <code>random="Surprise me!"</code> or use your own HTML and CSS. See the <a id="optional-css" href="https://github.com/bbb-hq/webring#custom-html">examples on GitHub</a>.</p>
+    </details>
+    <details>
+      <summary>Leave the ring</summary>
+      <p>Remove your entry from <a href="https://github.com/bbb-hq/webring/edit/main/v1.json">v1.json</a> and open a pull request. Remove the embed from your site too.</p>
+    </details>
+
+    <footer>
+      <a href="https://github.com/bbb-hq/webring">GitHub</a>
+      <span aria-hidden="true">★</span>
+      <a href="v1.json">Members JSON</a>
+    </footer>
+  </body>
+</html>

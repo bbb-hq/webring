@@ -1,0 +1,147 @@
+:root {
+  color-scheme: dark;
+  --sky: #090b1c;
+  --glow: #241954;
+  --panel: #151532;
+  --edge: #48447b;
+  --shadow: #08081b;
+  --ink: #fcf6ff;
+  --muted: #c4bee5;
+  --aqua: #73f7e3;
+  --pink: #ff78c5;
+  --gold: #ffdc73;
+  --purple: #713d96;
+  --heading: 1.25rem;
+  --type: 1rem;
+  --control: 0.9375rem;
+  --caption: 0.875rem;
+  --step: 0.25rem;
+  --small: 0.5rem;
+  --gap: 1rem;
+  --pad: clamp(1rem, 4vw, 1.5rem);
+  --rule: 2px solid var(--edge);
+  --lift: 0 var(--step) var(--shadow);
+  --mono: "Courier New", monospace;
+  background: url("stars.svg"), radial-gradient(ellipse at 50% 25%, var(--glow), var(--sky) 70%);
+  min-height: 100%;
+}
+
+body {
+  max-width: 48rem;
+  margin: auto;
+  padding: var(--pad);
+  font: var(--type)/1.5 var(--mono);
+  color: var(--ink);
+}
+
+header, footer { text-align: center; }
+header > svg { width: min(15rem, 54vw); }
+header svg { display: block; margin: auto; shape-rendering: crispEdges; }
+h1, h2, p, ol { margin: 0; }
+h1 {
+  width: min(25rem, 94%);
+  margin: var(--gap) auto 0;
+  color: var(--pink);
+  fill: var(--ink);
+  filter: drop-shadow(0 var(--step) var(--purple)) drop-shadow(var(--step) var(--step) var(--shadow));
+}
+header p { margin-top: var(--small); color: var(--muted); text-wrap: balance; }
+
+main {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: start;
+  margin-block: var(--pad);
+}
+
+bbb-webring, section {
+  display: flex;
+  flex-direction: column;
+  min-height: 16rem;
+  gap: var(--gap);
+  padding: var(--pad);
+  background: var(--panel);
+  border: var(--rule);
+  box-shadow: var(--lift);
+}
+
+h2 {
+  color: var(--gold);
+  font-size: var(--heading);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+h2::before { content: "★ "; }
+section h2::before { content: "♥ "; color: var(--pink); }
+[data-count] { float: right; color: var(--aqua); font-size: var(--type); }
+[data-count]:not(:empty)::before { content: "["; }
+[data-count]:not(:empty)::after { content: "]"; }
+ol { list-style: none; padding: 0; }
+a { color: var(--aqua); text-underline-offset: var(--step); }
+li a {
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  min-height: 3rem;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+  font-weight: bold;
+}
+li a::before {
+  content: "";
+  flex: 0 0 88px;
+  height: 31px;
+  background: url("badges.svg") 0 var(--badge, 0);
+}
+[href="https://bydavid.dev/"] { --badge: -31px; }
+[href="https://garrys.fly/"] { --badge: -62px; }
+[href="https://joshs.cloud/"] { --badge: -93px; }
+li a::after { content: "↗"; margin-left: auto; }
+
+button, .join {
+  margin-top: auto;
+  padding: var(--small);
+  border: var(--rule);
+  background: var(--glow);
+  color: var(--ink);
+  box-shadow: var(--lift);
+  text-align: center;
+  text-decoration: none;
+  font: bold var(--control)/1.6 var(--mono);
+  cursor: pointer;
+}
+button span { font: 1.4rem/1 sans-serif; vertical-align: middle; color: var(--gold); }
+button:hover span { color: inherit; }
+.join { background: var(--gold); border-color: var(--gold); color: var(--shadow); }
+button:hover, .join:hover { background: var(--aqua); border-color: var(--aqua); color: var(--shadow); }
+a:hover, summary:hover { color: var(--gold); }
+:focus-visible { outline: 2px solid var(--pink); outline-offset: var(--step); }
+
+section:target {
+  border-color: var(--pink);
+  scroll-margin-top: clamp(0px, 100svh - 21rem, 18rem);
+}
+section p, details { color: var(--muted); }
+details { border-bottom: var(--rule); }
+summary { padding-block: var(--small); color: var(--ink); font-weight: bold; cursor: pointer; }
+summary::marker, footer span { color: var(--pink); }
+details p { margin-bottom: var(--gap); }
+code { color: var(--aqua); font-family: var(--mono); }
+pre {
+  padding: var(--small);
+  font-size: var(--caption);
+  background: var(--shadow);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+footer { margin-top: var(--pad); font-size: var(--caption); }
+footer span { margin: 0 var(--small); }
+
+@media (max-width: 43rem) {
+  main { grid-template-columns: minmax(0, 1fr); }
+  section { min-height: auto; }
+  section:target { order: -1; }
+  li a { gap: var(--small); }
+}
