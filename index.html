@@ -8,6 +8,7 @@
     <link rel="icon" href="ring.svg">
     <link rel="stylesheet" href="style.css">
     <script type="module" src="v1.js"></script>
+    <script type="module" src="membership.js"></script>
   </head>
   <body>
     <header id="bbb-webring">
@@ -24,10 +25,26 @@
       </bbb-webring>
 
       <section id="join-or-leave">
-        <h2>Join the ring</h2>
-        <p>Got a personal website? Add it to <code>v1.json</code> and open a pull request.</p>
-        <p>Use a lowercase address like <code>https://example.com/</code></p>
-        <a class="join" href="https://github.com/bbb-hq/webring/edit/main/v1.json">Add your site on GitHub ↗</a>
+        <h2 id="action">Join the ring</h2>
+        <form action="https://github.com/bbb-hq/webring/issues/new" method="get" aria-labelledby="action">
+          <input type="hidden" name="title" value="Join the ring">
+          <label for="current" hidden>Current website</label>
+          <select id="current" hidden disabled required>
+            <option value="">Choose your site</option>
+          </select>
+          <label for="homepage">Your website</label>
+          <input id="homepage" name="body" placeholder="example.com" inputmode="url"
+            autocomplete="url" autocapitalize="none" spellcheck="false" required>
+          <p id="confirm"><a href="#on-your-site">Add the ring</a> to your homepage before review.</p>
+          <p id="notice">GitHub shows your username. The ring stores only URLs.</p>
+          <button class="submit">Continue on GitHub ↗</button>
+        </form>
+        <nav aria-label="Membership" hidden>
+          <button value="join" hidden>Join the ring</button>
+          <button value="move">Change address</button>
+          <button value="leave">Leave the ring</button>
+        </nav>
+        <noscript><p>To change or remove a site, <a href="https://github.com/bbb-hq/webring/issues/new">open a GitHub issue</a> with the homepage address.</p></noscript>
       </section>
     </main>
 
@@ -42,10 +59,6 @@
     <details>
       <summary>Customise the links</summary>
       <p id="custom-html">Set labels like <code>random="Surprise me!"</code> or use your own HTML and CSS. See the <a id="optional-css" href="https://github.com/bbb-hq/webring#custom-html">examples on GitHub</a>.</p>
-    </details>
-    <details>
-      <summary>Leave the ring</summary>
-      <p>Remove your entry from <a href="https://github.com/bbb-hq/webring/edit/main/v1.json">v1.json</a> and open a pull request. Remove the embed from your site too.</p>
     </details>
 
     <footer>

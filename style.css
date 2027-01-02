@@ -65,6 +65,7 @@ bbb-webring, section {
   border: var(--rule);
   box-shadow: var(--lift);
 }
+bbb-webring { align-self: stretch; }
 
 h2 {
   color: var(--gold);
@@ -99,7 +100,41 @@ li a::before {
 [href="https://joshs.cloud/"] { --badge: -93px; }
 li a::after { content: "↗"; margin-left: auto; }
 
-button, .join {
+form {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: var(--small);
+}
+input, select {
+  min-width: 0;
+  padding: var(--small);
+  border: var(--rule);
+  background: var(--shadow);
+  color: var(--ink);
+  font: inherit;
+}
+#homepage::placeholder { color: var(--muted); }
+#notice { font-size: var(--caption); }
+section nav:not([hidden]) {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+section nav button {
+  background: none;
+  color: var(--aqua);
+  padding: var(--step) 0;
+  border: 0;
+  box-shadow: none;
+  text-decoration: underline;
+  text-underline-offset: var(--step);
+  font: inherit;
+  font-size: var(--caption);
+}
+section nav button:hover { background: none; color: var(--gold); }
+
+button {
   margin-top: auto;
   padding: var(--small);
   border: var(--rule);
@@ -107,21 +142,18 @@ button, .join {
   color: var(--ink);
   box-shadow: var(--lift);
   text-align: center;
-  text-decoration: none;
   font: bold var(--control)/1.6 var(--mono);
   cursor: pointer;
 }
 button span { font: 1.4rem/1 sans-serif; vertical-align: middle; color: var(--gold); }
 button:hover span { color: inherit; }
-.join { background: var(--gold); border-color: var(--gold); color: var(--shadow); }
-button:hover, .join:hover { background: var(--aqua); border-color: var(--aqua); color: var(--shadow); }
+.submit { background: var(--gold); border-color: var(--gold); color: var(--shadow); }
+button:hover { background: var(--aqua); border-color: var(--aqua); color: var(--shadow); }
 a:hover, summary:hover { color: var(--gold); }
 :focus-visible { outline: 2px solid var(--pink); outline-offset: var(--step); }
 
-section:target {
-  border-color: var(--pink);
-  scroll-margin-top: clamp(0px, 100svh - 21rem, 18rem);
-}
+section:target { border-color: var(--pink); }
+section:target:not(:focus-within) { scroll-margin-top: clamp(0px, 100svh - 21rem, 18rem); }
 section p, details { color: var(--muted); }
 details { border-bottom: var(--rule); }
 summary { padding-block: var(--small); color: var(--ink); font-weight: bold; cursor: pointer; }
