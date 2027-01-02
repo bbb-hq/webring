@@ -8,9 +8,10 @@ Put the script in `<head>` and the second line in `<body>` where you want the li
 
 ```html
 <script type="module" src="https://bbb-hq.github.io/webring/v1.js"></script>
-<bbb-webring random join></bbb-webring>
+<bbb-webring></bbb-webring>
 ```
 
+- The member list works on any site. Add `compact` to hide it.
 - **Prev** and **Next** appear once your domain joins. The last site loops back to the first.
 - Add or remove `random`, `join` and `json` to choose extra controls.
 - Set a label on any control, e.g. `prev="Back"`, `next="Forward"`, `random="Surprise me!"` or `json="Members JSON"`.
@@ -40,7 +41,7 @@ Keep the script. Replace the second line with your own layout.
 
 Shadow DOM shields the default controls from page selectors. They can still inherit text styles.
 
-- Use `::part()` for `nav`, `link` (all links), `prev`, `next`, `random`, `join` or `json`.
+- Use `::part()` for `members` (list), `member` (site link), `link` (all links), `nav`, `prev`, `next`, `random`, `join` or `json`.
 - Use ordinary selectors for custom HTML.
 
 ```css
@@ -54,6 +55,7 @@ bbb-webring > nav {
 
 bbb-webring::part(random),
 bbb-webring [data-random] { font: inherit; }
+bbb-webring::part(member),
 bbb-webring [data-members] a { overflow-wrap: anywhere; }
 ```
 
