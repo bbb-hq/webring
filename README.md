@@ -1,6 +1,14 @@
+<div align="center">
+
+<a href="https://bbb-hq.github.io/webring/"><img src="ring.svg" width="160" alt="Visit the bbb WebRing"></a>
+
 # bbb WebRing
 
 Personal websites linked in a loop.
+
+**[Visit the WebRing](https://bbb-hq.github.io/webring/)**<br>[Join or manage](https://bbb-hq.github.io/webring/#join-or-leave) · [Members JSON](https://bbb-hq.github.io/webring/v1.json)
+
+</div>
 
 ## On your site
 
@@ -11,12 +19,36 @@ Put the script in `<head>` and the second line in `<body>` where you want the li
 <bbb-webring></bbb-webring>
 ```
 
-- The member list works on any site. Add `compact` to hide it.
-- **Prev** and **Next** appear once your domain joins. The last site loops back to the first.
-- Add or remove `random`, `join` and `json` to choose extra controls.
-- Set a label on any control, e.g. `prev="Back"`, `next="Forward"`, `random="Surprise me!"` or `json="Members JSON"`.
+The list works on any site. Once you join, **Prev** and **Next** link to your neighbours. The last site loops back to the first.
 
-## Custom HTML
+## Join, change address or leave
+
+Submit the prefilled GitHub issue from the [ring form](https://bbb-hq.github.io/webring/#join-or-leave). The issue and your GitHub username are public. The ring stores only homepage URLs.
+
+- **Join** — Add the ring to your homepage before review.
+- **Change address** — Redirect the old homepage to the new URL or put the temporary tag from the issue in the old page’s `<head>`. You keep your place in the ring.
+- **Leave** — Put the temporary tag from the issue in your homepage’s `<head>`. Remove the tag and the ring after the change goes live.
+
+Anyone can submit a request. Maintainers check the live homepage before opening a pull request. If they can’t verify the change, the issue stays open. Once review and validation pass, merging closes the issue.
+
+## Customise the ring
+
+<details>
+<summary><strong>Controls and labels</strong></summary>
+
+```html
+<bbb-webring compact random="Surprise me!" join></bbb-webring>
+```
+
+- Add `compact` to hide the member list.
+- Add `random`, `join` or `json` to show extra controls.
+- Set a label on any control, such as `prev="Back"`, `next="Forward"` or `json="Members JSON"`.
+- Set `feed` to use a different membership feed.
+
+</details>
+
+<details>
+<summary><a name="custom-html"></a><strong>Custom HTML</strong></summary>
 
 Keep the script. Replace the second line with your own layout.
 
@@ -30,14 +62,15 @@ Keep the script. Replace the second line with your own layout.
 </bbb-webring>
 ```
 
-- Add `<span data-host></span>` inside a link to show its destination.
+- Add `<span data-host></span>` inside a neighbour link to show its destination.
 - Add `<span data-count></span>` and `<ol data-members></ol>` for a directory.
 - Link to the feed with `<a data-json>Members JSON</a>`.
 - Put artwork for new members inside `<template data-badge>…</template>`.
 
-**Feed** · <https://bbb-hq.github.io/webring/v1.json> · Set `feed` on the element to override it.
+</details>
 
-## Optional CSS
+<details>
+<summary><a name="optional-css"></a><strong>Optional CSS</strong></summary>
 
 Shadow DOM shields the default controls from page selectors. They can still inherit text styles.
 
@@ -59,12 +92,4 @@ bbb-webring::part(member),
 bbb-webring [data-members] a { overflow-wrap: anywhere; }
 ```
 
-## Join, change address or leave
-
-Use the [ring form](https://bbb-hq.github.io/webring/#join-or-leave) and submit the prefilled GitHub issue. The issue and your GitHub username are public. The ring keeps only homepage URLs. Anyone can submit a request, including someone helping you.
-
-- **Join** — Add the ring to your homepage before review.
-- **Change address** — Choose your current site and enter the new homepage. Redirect the old site to the new one or put the temporary HTML tag from the issue in the old page’s `<head>`. Your position stays the same.
-- **Leave** — Choose your site and put the temporary HTML tag from the issue in its `<head>`. Remove the tag and the ring after review.
-
-Maintainers check the live homepage for the requested change before opening the prepared pull request. If the site is offline or the signal is missing, leave the request open. A GitHub account alone grants no control over a site. Merging after validation and review closes the issue.
+</details>
