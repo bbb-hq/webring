@@ -17,10 +17,13 @@ async function readSites(feed) {
 
 function navigation(ring) {
   const nav = document.createElement("nav");
+  nav.part.add("nav");
   nav.setAttribute("aria-label", "bbb WebRing");
 
   function add(name, label) {
     const item = document.createElement(name === "random" ? "button" : "a");
+    item.part.add(name);
+    if (item.localName === "a") item.part.add("link");
     item.textContent = ring.getAttribute(name) || label;
     nav.append(item, " ");
     return item;
@@ -67,13 +70,16 @@ class WebRing extends HTMLElement {
     const sites = await feeds.get(feed);
     if (!sites) return; // Leave the site's own links in place.
 
-    if (!this.childElementCount) this.append(navigation(this));
+    if (!this.childElementCount && !this.shadowRoot) {
+      this.attachShadow({ mode: "open" }).append(navigation(this));
+    }
+    const root = this.shadowRoot ?? this;
     const canonical = document.querySelector('link[rel="canonical"]');
     const host = canonical ? new URL(canonical.href).hostname : location.hostname;
     const index = sites.findIndex(site => site.hostname === host);
 
     const neighbour = (rel, site) => {
-      const link = this.querySelector(`a[rel~="${rel}"]`);
+      const link = root.querySelector(`a[rel~="${rel}"]`);
       if (!link) return;
       if (index < 0) return link.remove();
       link.href = site.href;
@@ -83,7 +89,7 @@ class WebRing extends HTMLElement {
     neighbour("prev", sites.at(index - 1));
     neighbour("next", sites[(index + 1) % sites.length]);
 
-    const random = this.querySelector("[data-random]");
+    const random = root.querySelector("[data-random]");
     if (random) {
       const others = sites.filter(site => site.hostname !== host);
       random.hidden = false;
@@ -93,12 +99,12 @@ class WebRing extends HTMLElement {
       };
     }
 
-    const count = this.querySelector("[data-count]");
+    const count = root.querySelector("[data-count]");
     if (count) count.textContent = sites.length;
-    const json = this.querySelector("a[data-json]");
+    const json = root.querySelector("a[data-json]");
     if (json) json.href = feed;
-    const list = this.querySelector("[data-members]");
-    if (list) updateMembers(list, sites, this.querySelector("template[data-badge]"));
+    const list = root.querySelector("[data-members]");
+    if (list) updateMembers(list, sites, root.querySelector("template[data-badge]"));
   }
 }
 

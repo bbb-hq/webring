@@ -38,9 +38,13 @@ Keep the script. Replace the second line with your own layout.
 
 ## Optional CSS
 
-Add this to your stylesheet for either layout.
+Shadow DOM shields the default controls from page selectors. They can still inherit text styles.
+
+- Use `::part()` for `nav`, `link` (all links), `prev`, `next`, `random`, `join` or `json`.
+- Use ordinary selectors for custom HTML.
 
 ```css
+bbb-webring::part(nav),
 bbb-webring > nav {
   display: flex;
   flex-wrap: wrap;
@@ -48,6 +52,7 @@ bbb-webring > nav {
   gap: 0.75em;
 }
 
+bbb-webring::part(random),
 bbb-webring [data-random] { font: inherit; }
 bbb-webring [data-members] a { overflow-wrap: anywhere; }
 ```
